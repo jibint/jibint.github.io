@@ -1,25 +1,17 @@
-# Jibin T — Personal Portfolio
+# Jibin T — Healthcare Software Engineer
 
-A responsive portfolio for Jibin T, Team Lead and Java software engineer in Abu Dhabi. It covers healthcare and enterprise application work, including DOH, DHA, MOH, PACS and laboratory integrations.
+Single-page editorial portfolio hosted at https://jibint.github.io/.
 
-## Website and source
+## Hosting
 
-- Website: [jibint.github.io](https://jibint.github.io/)
-- Repository: [jibint/jibint.github.io](https://github.com/jibint/jibint.github.io)
+GitHub Pages publishes the repository root on `main`. No build, dependencies or installation required. Keep `index.html`, `styles.css`, `app.js`, `favicon.svg` and `.nojekyll` together.
 
-The site uses GitHub Pages with the `main` branch and repository root as its publishing source.
+## Design
 
-## Design and interactions
+Instrument Serif headings, Inter Tight body, monospace metadata. Warm off-white, near-black and deep teal. Responsive asymmetric layouts, numbered case studies and 1px dividers. Keyboard focus, skip navigation, semantic HTML and reduced-motion support. JavaScript adds only scroll fades; content and navigation work without it. Google Fonts use swap and system fallbacks.
 
-The portfolio uses a forest-green and warm-ivory design, an interactive dimensional integration map, healthcare and enterprise project filters, a career timeline, and direct email and LinkedIn contact links. Motion respects the visitor's reduced-motion setting. Copying the email address happens only when the visitor chooses the copy button.
+## Content provenance and remaining details
 
-## Publish with GitHub Pages
+Contact links and Cortex responsibilities come from the previous published portfolio. The specialisation and expertise list follow the owner's redesign brief. RCM and React/Spring Boot appointment application work were confirmed by the owner in this task.
 
-1. Upload these files to the root of the repository on the `main` branch.
-2. Open **Settings → Pages**.
-3. Choose **Deploy from a branch**, select **main** and **/ (root)**, then save.
-4. Use the public URL shown by GitHub Pages after deployment finishes.
-
-No installation or build step is required. Keep `index.html`, `styles.css`, `app.js` and `.nojekyll` together. Relative asset links support both an account Pages site and a project Pages site.
-
-The 3D integration map and application illustration are conceptual. They do not connect to healthcare systems or contain patient data. This publication folder excludes private documents, credentials and original resume files.
+The owner supplied the ADOC shadow billing module name without further details; only that name is displayed. No project metrics or measured results were supplied, so none have been invented. Add approved problem/build/result narratives and metrics when available. About copy uses only supplied facts; it can be replaced with the owner's final wording.
