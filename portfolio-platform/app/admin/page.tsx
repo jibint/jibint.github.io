@@ -1,0 +1,6 @@
+import { getChatGPTUser,chatGPTSignInPath,chatGPTSignOutPath } from '@/app/chatgpt-auth';
+import { adminUser,readContent } from '@/lib/server';
+import Admin from '@/components/Admin';
+export const dynamic='force-dynamic';
+export const metadata={title:'Content dashboard | Jibin T',robots:{index:false,follow:false}};
+export default async function AdminPage(){const user=await getChatGPTUser();if(!user)return <main className="admin-login"><span className="eyebrow">JIBIN T / CONTENT WORKSPACE</span><h1>Your portfolio,<br/><em>under your control.</em></h1><p>Sign in to edit your profile, manage projects and respond to enquiries. Access is restricted to the portfolio owner.</p><a href={chatGPTSignInPath('/admin')} target="_top" className="button">Sign in with ChatGPT</a><a href="/" className="inline-link">Return to portfolio</a></main>;if(!await adminUser())return <main className="admin-login"><span className="eyebrow">OWNER ACCESS REQUIRED</span><h1>This workspace is private.</h1><p>Your signed-in account does not have editing access.</p><a href={chatGPTSignOutPath('/admin')} target="_top" className="button">Sign out</a><a className="inline-link" href="/">Return to portfolio</a></main>;const data=await readContent();return <Admin initial={data.draft} initialVersion={data.version} updatedAt={data.updatedAt} userName={user.displayName}/>;}
