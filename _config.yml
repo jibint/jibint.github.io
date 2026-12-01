@@ -1,0 +1,5 @@
+exclude:
+  - portfolio-platform
+  - README.md
+  - package.json
+  - package-lock.json

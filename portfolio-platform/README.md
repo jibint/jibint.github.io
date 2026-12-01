@@ -42,4 +42,9 @@ Production build and TypeScript pass. Run node scripts/smoke-local.mjs with the 
 
 Enquiries are stored; notification emails are not sent. Respond from the inbox. Email notifications require a mail provider. Images and resume documents are managed by HTTPS URL; direct media uploads are not included. Archive is reversible and does not erase enquiries; apply an appropriate data retention policy.
 
-This review version starts private in Sites. Public access can be enabled after review. The original https://jibint.github.io/ stays live until cutover.
+The hosted application is public at https://jibin-engineering.jibreader.chatgpt.site. Owner editing still requires verified sign-in. GitHub profile links are hidden from the public application and PDF at the owner’s request. Repository visibility is managed separately in GitHub.
+
+
+## GitHub Pages frontend
+
+The shareable website is https://jibint.github.io/. Build its static React frontend using npm run build:pages. The pages-dist directory contains pre-rendered HTML, JS, CSS, images and resume only. Published content refreshes from the hosted backend; the contact form sends credential-free requests to the same backend. Only the exact GitHub Pages origin is allowed by the public API CORS policy; admin APIs remain same-origin and authenticated. The public frontend hides the admin link and all GitHub profile links. The content studio stays at the separate hosted backend /admin URL. Public GitHub Pages output excludes this source directory through Jekyll configuration.

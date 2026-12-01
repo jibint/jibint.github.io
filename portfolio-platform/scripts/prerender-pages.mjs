@@ -1,0 +1,16 @@
+import React from 'react';
+import {renderToString} from 'react-dom/server';
+import {readFile,writeFile} from 'node:fs/promises';
+import Portfolio from '../components/Portfolio.tsx';
+const {content}=JSON.parse(await readFile('github-pages/src/content.json','utf8'));
+content.profile.github='';
+const markup=renderToString(React.createElement(Portfolio,{content,apiBase:'https://jibin-engineering.jibreader.chatgpt.site',showAdminLink:false}));
+let html=await readFile('pages-dist/index.html','utf8');
+html=html.replace('<div id="root"></div>','<div id="root">'+markup+'</div>');
+const structured={'@context':'https://schema.org','@type':'Person',name:content.profile.name,jobTitle:content.profile.role,url:'https://jibint.github.io/',email:content.profile.email,sameAs:[content.profile.linkedin].filter(Boolean)};
+html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(structured).replace(/</g,'\\u003c')+'</script></head>');
+await writeFile('pages-dist/index.html',html);
+await writeFile('pages-dist/.nojekyll','');
+await writeFile('pages-dist/robots.txt','User-agent: *\nAllow: /\nSitemap: https://jibint.github.io/sitemap.xml\n');
+await writeFile('pages-dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://jibint.github.io/</loc></url></urlset>');
+console.log('Pre-rendered GitHub Pages portfolio: '+markup.length+' characters');
